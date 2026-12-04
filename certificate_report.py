@@ -2,7 +2,6 @@
 
 import argparse
 import json
-from datetime import timezone
 from pathlib import Path
 
 from cryptography import x509
@@ -10,8 +9,8 @@ from cryptography import x509
 
 def certificate_report(path):
     certificate = x509.load_pem_x509_certificate(Path(path).read_bytes())
-    valid_from = certificate.not_valid_before.replace(tzinfo=timezone.utc)
-    valid_until = certificate.not_valid_after.replace(tzinfo=timezone.utc)
+    valid_from = certificate.not_valid_before_utc
+    valid_until = certificate.not_valid_after_utc
     return {
         "valid_from": valid_from.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "valid_until": valid_until.isoformat(timespec="seconds").replace("+00:00", "Z"),
